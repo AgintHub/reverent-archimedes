@@ -1,0 +1,67 @@
+dag_type: plain_text
+description: A granular execution plan to draw a medical ontology.
+name: draw_a_medical_ontology
+nodes:
+  collect_medical_domain_terms:
+    agent: false
+    description: Collects relevant terms and concepts in the medical domain.
+    name: collect_medical_domain_terms
+    nodes_depended_on: []
+    nodes_dependent_on: []
+    prompt: Please list all relevant terms and concepts in the medical domain, including
+      anatomy, physiology, pathophysiology, and diseases.
+  define_taxonomies:
+    agent: false
+    description: Defines taxonomies for the medical domain.
+    name: define_taxonomies
+    nodes_depended_on:
+    - extract_key_concepts
+    nodes_dependent_on: []
+    prompt: Based on the extracted key concepts, define taxonomies for the medical
+      domain. Focus on hierarchical relationships and sub-classing.
+  extract_key_concepts:
+    agent: false
+    description: Extracts key concepts from the retrieved articles.
+    name: extract_key_concepts
+    nodes_depended_on:
+    - retrieve_related_articles
+    nodes_dependent_on: []
+    prompt: Using the retrieved articles, extract key concepts related to the medical
+      domain terms. Focus on relationships, entities, and events.
+  generate_ontology_schema:
+    agent: false
+    description: Generates the ontology schema for the medical domain.
+    name: generate_ontology_schema
+    nodes_depended_on:
+    - define_taxonomies
+    nodes_dependent_on: []
+    prompt: Using the defined taxonomies, generate the ontology schema for the medical
+      domain. Focus on entities, relationships, and attributes.
+  populate_ontology:
+    agent: false
+    description: Populates the ontology with relevant entities, relationships, and
+      attributes.
+    name: populate_ontology
+    nodes_depended_on:
+    - generate_ontology_schema
+    nodes_dependent_on: []
+    prompt: Using the generated ontology schema, populate the ontology with relevant
+      entities, relationships, and attributes from the medical domain.
+  retrieve_related_articles:
+    agent: false
+    description: Retrieves related articles from reputable sources.
+    name: retrieve_related_articles
+    nodes_depended_on:
+    - collect_medical_domain_terms
+    nodes_dependent_on: []
+    prompt: Using the collected medical domain terms, retrieve relevant articles from
+      reputable sources like PubMed or Google Scholar. Focus on abstracts and keywords.
+  validate_ontology:
+    agent: false
+    description: Validates the ontology for consistency, coherence, and comprehensiveness.
+    name: validate_ontology
+    nodes_depended_on:
+    - populate_ontology
+    nodes_dependent_on: []
+    prompt: Validate the ontology for consistency, coherence, and comprehensiveness
+      using standard OWL or Protégé rules.
